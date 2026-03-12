@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IsaVal Nails - Cotización</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💅 IsaVal Nails</h1>
+            <p class="subtitle">Sistema de Cotización</p>
+        </header>
+
+        <!-- Formulario de Selección -->
+        <div class="form-section">
+            <h2>Nueva Cotización</h2>
+            
+            <div class="form-group">
+                <label for="servicioSeleccionado">⚜️ Servicios</label>
+                <select id="servicioSeleccionado">
+                    <option value="">-- Seleccione un servicio --</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="largoServicioGroup" style="display: none;">
+                <label for="largoSeleccionado">Seleccionar Largo:</label>
+                <select id="largoSeleccionado">
+                    <option value="">-- Seleccione un largo --</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="seccionRetiro" style="display: none;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="checkRetiro" style="width: 20px; height: 20px; cursor: pointer;">
+                    <span style="font-weight: 600; font-size: 16px;">🔧 Retirar Uñas (L. 50.00)</span>
+                </label>
+            </div>
+
+            <div class="form-group" id="seccionSharosky" style="display: none;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="checkSharosky" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span style="font-weight: 600; font-size: 16px;">💎 Agregar Sharosky</span>
+                    </label>
+                </div>
+                
+                <div id="opcionesSharsorksy" style="display: none;">
+                    <label style="font-weight: 600; margin-bottom: 10px; display: block;">Cantidad por tipo:</label>
+                    <div style="display: grid; gap: 15px;" class="grid-items-3col">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label style="min-width: 120px; font-weight: 500;">Pequeñas (L. 2.00):</label>
+                            <input type="number" id="sharPequenas" class="cantidad-input" min="0" max="10000" value="0" style="flex: 1;">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label style="min-width: 120px; font-weight: 500;">Medianas (L. 4.00):</label>
+                            <input type="number" id="sharMedianas" class="cantidad-input" min="0" max="10000" value="0" style="flex: 1;">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label style="min-width: 120px; font-weight: 500;">Grandes (L. 6.00):</label>
+                            <input type="number" id="sharGrandes" class="cantidad-input" min="0" max="10000" value="0" style="flex: 1;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diseños (Grid de tarjetas con scroll) -->
+            <div class="form-group scrollable-section" id="seccionDisenios" style="display: none;">
+                <label>✨ Decoraciones (precio por uña)</label>
+                <div class="scroll-container">
+                    <div id="gridDisenios" class="grid-items-3col"></div>
+                </div>
+            </div>
+
+            <!-- Decoraciones (Grid de tarjetas con scroll) -->
+            <div class="form-group scrollable-section" id="seccionDecoraciones" style="display: none;">
+                <label>🌟 Decoraciones Especiales (precio por uña)</label>
+                <div class="scroll-container">
+                    <div id="gridDecoraciones" class="grid-items-3col"></div>
+                </div>
+            </div>
+
+            <button id="btnAgregar" class="btn-primary" disabled>
+                <span>➕</span> Agregar a Cotización
+            </button>
+        </div>
+
+        <!-- Lista de Items Agregados -->
+        <div class="items-section">
+            <h2>📋​ Items Agregados</h2>
+            <div id="listaItems" class="items-list">
+                <p class="empty-message">No hay items agregados aún</p>
+            </div>
+        </div>
+
+        <!-- Resumen de Cotización -->
+        <div class="resumen-section">
+            <h2>🧾​​ Resumen de Cotización</h2>
+            <div class="resumen-card">
+                <div class="resumen-item" id="resumenServicios">
+                    <span class="resumen-label">Servicios:</span>
+                    <span class="resumen-valor">L. 0.00</span>
+                </div>
+                <div class="resumen-item" id="resumenSharosky">
+                    <span class="resumen-label">Sharosky:</span>
+                    <span class="resumen-valor">L. 0.00</span>
+                </div>
+                <div class="resumen-item" id="resumenDisenios">
+                    <span class="resumen-label">Decoraciones:</span>
+                    <span class="resumen-valor">L. 0.00</span>
+                </div>
+                <div class="resumen-item" id="resumenTonosExtra">
+                    <span class="resumen-label">Diseños:</span>
+                    <span class="resumen-valor">L. 0.00</span>
+                </div>
+                <div class="resumen-total">
+                    <span class="total-label">💰 TOTAL:</span>
+                    <span class="total-valor" id="totalGeneral">L. 0.00</span>
+                </div>
+            </div>
+
+            <button id="btnLimpiar" class="btn-secondary">
+                🗑️ Limpiar Cotización
+            </button>
+        </div>
+    </div>
+
+    <script src="datos.js"></script>
+    <script src="cotizacion.js"></script>
+</body>
+</html>
